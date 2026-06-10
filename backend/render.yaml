@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: easydoc-production-backend
+    runtime: java
+    buildCommand: mvn package -DskipTests
+    startCommand: java -jar target/easydoc-production.jar
+    envVars:
+      - key: SPRING_DATASOURCE_URL
+        sync: false          # Set in Render dashboard: jdbc:postgresql://<host>/<db>
+      - key: SPRING_DATASOURCE_USERNAME
+        sync: false
+      - key: SPRING_DATASOURCE_PASSWORD
+        sync: false
+      - key: SPRING_REDIS_HOST
+        sync: false          # Upstash Redis host
+      - key: SPRING_REDIS_PORT
+        value: "6379"
+      - key: SPRING_RABBITMQ_HOST
+        sync: false          # CloudAMQP host
+      - key: SPRING_RABBITMQ_PORT
+        value: "5672"
+      - key: RABBITMQ_USERNAME
+        sync: false
+      - key: RABBITMQ_PASSWORD
+        sync: false
+      - key: JWT_SECRET
+        sync: false          # 256-bit random string
+      - key: AI_SERVICE_URL
+        sync: false          # URL of the deployed ai-service on Render

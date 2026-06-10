@@ -1,0 +1,27 @@
+global:
+  scrape_interval:     15s
+  evaluation_interval: 15s
+
+scrape_configs:
+
+  # Spring Boot — HTTP request metrics, JVM heap, GC, DB connection pool, Redis
+  - job_name: 'backend'
+    metrics_path: '/actuator/prometheus'
+    static_configs:
+      - targets: ['backend:8080']
+
+  # FastAPI — request rate, latency, error rate per endpoint
+  - job_name: 'ai-service'
+    metrics_path: '/metrics'
+    static_configs:
+      - targets: ['ai-service:8000']
+
+  # RabbitMQ — queue depth, message rates, consumer lag
+  - job_name: 'rabbitmq'
+    static_configs:
+      - targets: ['rabbitmq:15692']
+
+  # cAdvisor — CPU, memory, network per container
+  - job_name: 'cadvisor'
+    static_configs:
+      - targets: ['cadvisor:8080']

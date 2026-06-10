@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: easydoc-frontend
+    runtime: static
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_API_URL
+        sync: false          # https://easydoc-production-backend.onrender.com/api
+      - key: VITE_AI_URL
+        sync: false          # https://easydoc-ai-service.onrender.com
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
