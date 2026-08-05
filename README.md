@@ -16,18 +16,6 @@ A full-stack telemedicine platform for real-time doctor-patient appointment book
 
 ---
 
-## Technical Highlights
-
-### Concurrency Bug Discovery and Fix
-
-During load testing, 3 out of 10 concurrent users successfully booked the same slot — a slot that should only allow 1 booking.
-
-**Root cause:** Hibernate's L1 (session) cache was returning a stale `AVAILABLE` status to transactions that had already waited for a PostgreSQL `SELECT FOR UPDATE` row lock. The lock was acquired correctly at the DB level, but `findByIdForUpdate()` returned the in-memory cached entity instead of re-reading from the database — so all waiting transactions saw the pre-lock status and proceeded to book.
-
-**Fix:** Replaced `slotRepo.findByIdForUpdate()` with `entityManager.refresh(slot, LockModeType.PESSIMISTIC_WRITE)`, which bypasses the L1 cache and forces a fresh database read atomically with lock acquisition.
-
-**Result:** Exactly 1 booking succeeds, all concurrent attempts correctly blocked.
-
 ### Distributed Architecture
 
 ```
